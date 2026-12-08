@@ -4,25 +4,23 @@ import { listModels } from './models'
 const CATALOG_BODY = {
   models: [
     {
-      id: 'yolo-convnext-balanced',
-      label: 'YOLO + ConvNeXt (equilibrado)',
+      id: 'yolo-fusion-v3',
+      label: 'YOLO A + fusão ConvNeXt/EdgeNeXt (v3)',
+      description: 'Detector YOLO A com fusão ConvNeXt/EdgeNeXt nos recortes.',
+      is_default: false,
+    },
+    {
+      id: 'yolo-fusion-mobilevit',
+      label: 'YOLO A + fusão ConvNeXt/MobileViTv2',
       description:
-        'Recomendado no dia a dia: equilibra achar minas e limitar falsos alarmes.',
+        'Mesmo detector da v3, com classificador ConvNeXt + MobileViTv2 nos recortes.',
+      is_default: false,
+    },
+    {
+      id: 'yolo-g5v2-convnext-mobilevit',
+      label: 'YOLO G5 v2 + ConvNeXt/MobileViT',
+      description: 'G5 re-treinado com ensemble ConvNeXt/MobileViT nos recortes.',
       is_default: true,
-    },
-    {
-      id: 'yolo-convnext-recall',
-      label: 'YOLO + ConvNeXt (recall)',
-      description:
-        'Prioriza não deixar minas passarem; tende a gerar mais pontos para revisar.',
-      is_default: false,
-    },
-    {
-      id: 'two-stage-pt',
-      label: 'RetinaNet + fusão (PyTorch)',
-      description:
-        'Versão anterior: menos falsos alarmes, porém localiza menos minas. Indicado para comparar com análises antigas.',
-      is_default: false,
     },
   ],
 }
@@ -49,7 +47,7 @@ describe('models API', () => {
     expect(vi.mocked(fetch).mock.calls[0][0]).toBe('/api/models')
     expect(models).toHaveLength(3)
     expect(models[0]).toEqual(CATALOG_BODY.models[0])
-    expect(models[1].id).toBe('yolo-convnext-recall')
-    expect(models[2].label).toBe('RetinaNet + fusão (PyTorch)')
+    expect(models[1].id).toBe('yolo-fusion-mobilevit')
+    expect(models[2].label).toBe('YOLO G5 v2 + ConvNeXt/MobileViT')
   })
 })

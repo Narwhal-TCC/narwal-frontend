@@ -387,7 +387,7 @@ export function CampaignsPage() {
                       </button>
                       <Link
                         to={`/campaigns/${campaign.id}`}
-                        className="rounded-md border border-[color:var(--navi-border-strong)] px-3 py-1.5 text-xs font-medium text-[color:var(--navi-link)]"
+                        className="rounded-md bg-[var(--navi-accent)] px-3 py-1.5 text-xs font-medium text-[color:var(--navi-button-text)]"
                         data-testid={`campaign-map-${campaign.id}`}
                       >
                         Ver mapa

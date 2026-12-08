@@ -120,10 +120,10 @@ describe('analyses API', () => {
     const file = new File(['png'], 'scan.png', { type: 'image/png' })
     await createAnalysis(file, {
       campaignId: 'camp-1',
-      modelId: 'yolo-convnext-recall',
+      modelId: 'yolo-fusion-mobilevit',
     })
 
-    expect(formDataFromLastFetch().get('model_id')).toBe('yolo-convnext-recall')
+    expect(formDataFromLastFetch().get('model_id')).toBe('yolo-fusion-mobilevit')
   })
 
   it('createAnalysis omits model_id when modelId is undefined', async () => {
@@ -169,7 +169,7 @@ describe('analyses API', () => {
       campaignId: 'camp-1',
       latitude: 38.5,
       longitude: -9.1,
-      modelId: 'yolo-convnext-recall',
+      modelId: 'yolo-fusion-mobilevit',
     })
 
     const formData = formDataFromLastFetch()

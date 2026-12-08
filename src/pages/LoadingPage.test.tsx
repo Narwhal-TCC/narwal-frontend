@@ -106,7 +106,7 @@ describe('LoadingPage', () => {
     renderLoading([
       {
         pathname: '/analises/loading',
-        state: { file, campaignId: 'camp-1', modelId: 'yolo-convnext-balanced' },
+        state: { file, campaignId: 'camp-1', modelId: 'yolo-g5v2-convnext-mobilevit' },
       },
     ])
 
@@ -117,7 +117,7 @@ describe('LoadingPage', () => {
     const options = vi.mocked(createAnalysis).mock.calls[0][1]
     expect(options).toEqual({
       campaignId: 'camp-1',
-      modelId: 'yolo-convnext-balanced',
+      modelId: 'yolo-g5v2-convnext-mobilevit',
     })
     expect(options).not.toHaveProperty('latitude')
     expect(options).not.toHaveProperty('longitude')
@@ -179,7 +179,7 @@ describe('LoadingPage', () => {
     renderLoading([
       {
         pathname: '/analises/loading',
-        state: { file, campaignId: 'camp-1', modelId: 'yolo-convnext-recall' },
+        state: { file, campaignId: 'camp-1', modelId: 'yolo-fusion-mobilevit' },
       },
     ])
 
@@ -188,7 +188,7 @@ describe('LoadingPage', () => {
     })
     expect(createAnalysis).toHaveBeenCalledWith(file, {
       campaignId: 'camp-1',
-      modelId: 'yolo-convnext-recall',
+      modelId: 'yolo-fusion-mobilevit',
     })
   })
 
