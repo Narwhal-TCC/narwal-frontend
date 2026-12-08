@@ -21,18 +21,10 @@ import { useModels } from '../../models/useModels'
 
 const CATALOG = [
   {
-    id: 'yolo-convnext-balanced',
-    label: 'YOLO + ConvNeXt (equilibrado)',
-    description:
-      'Recomendado no dia a dia: equilibra achar minas e limitar falsos alarmes.',
+    id: 'yolo-g5v2-convnext-mobilevit',
+    label: 'YOLO G5 v2 + ConvNeXt/MobileViT',
+    description: 'G5 re-treinado com ensemble ConvNeXt/MobileViT nos recortes.',
     is_default: true,
-  },
-  {
-    id: 'yolo-convnext-recall',
-    label: 'YOLO + ConvNeXt (recall)',
-    description:
-      'Prioriza não deixar minas passarem; tende a gerar mais pontos para revisar.',
-    is_default: false,
   },
   {
     id: 'yolo-fusion-v3',
@@ -45,12 +37,6 @@ const CATALOG = [
     label: 'YOLO A + fusão ConvNeXt/MobileViTv2',
     description:
       'Mesmo detector da v3, com classificador ConvNeXt + MobileViTv2 nos recortes.',
-    is_default: false,
-  },
-  {
-    id: 'two-stage-pt',
-    label: 'RetinaNet + fusão (PyTorch)',
-    description: 'Versão anterior.',
     is_default: false,
   },
 ]
@@ -79,7 +65,7 @@ describe('ResultadoSidePanel', () => {
     vi.mocked(ResultadoExplainTab).mockClear()
     vi.mocked(useModels).mockReturnValue({
       models: CATALOG,
-      defaultId: 'yolo-convnext-balanced',
+      defaultId: 'yolo-g5v2-convnext-mobilevit',
       labelFor: (id) => (id ? (CATALOG_LABELS[id] ?? id) : ''),
       error: null,
       isLoading: false,
@@ -89,17 +75,17 @@ describe('ResultadoSidePanel', () => {
   it('shows catalog label for a known model_id on the Modelo tab', () => {
     render(
       <ResultadoSidePanel
-        analysis={{ ...baseAnalysis, model_id: 'yolo-convnext-recall' }}
+        analysis={{ ...baseAnalysis, model_id: 'yolo-fusion-v3' }}
       />,
     )
 
     fireEvent.click(screen.getByRole('tab', { name: 'Modelo' }))
 
     expect(screen.getByTestId('analysis-model-label')).toHaveTextContent(
-      'YOLO + ConvNeXt (recall)',
+      'YOLO A + fusão ConvNeXt/EdgeNeXt (v3)',
     )
     expect(
-      screen.getByText('58 de 75 minas localizadas · 25 falsos alarmes'),
+      screen.getByText('50 de 75 minas localizadas · 21 falsos alarmes'),
     ).toBeInTheDocument()
   })
 

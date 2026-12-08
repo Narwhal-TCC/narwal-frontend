@@ -26,31 +26,9 @@ import { useModels } from '../models/useModels'
 
 const CATALOG = [
   {
-    id: 'yolo-convnext-balanced',
-    label: 'YOLO + ConvNeXt (equilibrado)',
-    description:
-      'Recomendado no dia a dia: equilibra achar minas e limitar falsos alarmes.',
-    is_default: true,
-  },
-  {
-    id: 'yolo-convnext-recall',
-    label: 'YOLO + ConvNeXt (recall)',
-    description:
-      'Prioriza não deixar minas passarem; tende a gerar mais pontos para revisar.',
-    is_default: false,
-  },
-  {
-    id: 'two-stage-pt',
-    label: 'RetinaNet + fusão (PyTorch)',
-    description:
-      'Versão anterior: menos falsos alarmes, porém localiza menos minas. Indicado para comparar com análises antigas.',
-    is_default: false,
-  },
-  {
     id: 'yolo-fusion-v3',
     label: 'YOLO A + fusão ConvNeXt/EdgeNeXt (v3)',
-    description:
-      'Variação mais nova do detector: localiza mais minas que o legado, com mais falsos alarmes que o equilibrado.',
+    description: 'Detector YOLO A com fusão ConvNeXt/EdgeNeXt nos recortes.',
     is_default: false,
   },
   {
@@ -59,6 +37,12 @@ const CATALOG = [
     description:
       'Mesmo detector da v3, com classificador ConvNeXt + MobileViTv2 nos recortes.',
     is_default: false,
+  },
+  {
+    id: 'yolo-g5v2-convnext-mobilevit',
+    label: 'YOLO G5 v2 + ConvNeXt/MobileViT',
+    description: 'G5 re-treinado com ensemble ConvNeXt/MobileViT nos recortes.',
+    is_default: true,
   },
 ]
 
@@ -83,7 +67,7 @@ const OTHER_CAMPAIGN = {
 function mockCatalogLoaded() {
   vi.mocked(useModels).mockReturnValue({
     models: CATALOG,
-    defaultId: 'yolo-convnext-balanced',
+    defaultId: 'yolo-g5v2-convnext-mobilevit',
     labelFor: (id) => CATALOG.find((m) => m.id === id)?.label ?? id ?? '',
     error: null,
     isLoading: false,
@@ -292,7 +276,7 @@ describe('NovaAnalisePage', () => {
     }
     expect(state.file).toBe(file)
     expect(state.campaignId).toBe('camp-1')
-    expect(state.modelId).toBe('yolo-convnext-balanced')
+    expect(state.modelId).toBe('yolo-g5v2-convnext-mobilevit')
     expect(state.latitude).toBeUndefined()
     expect(state.longitude).toBeUndefined()
   })
@@ -366,9 +350,9 @@ describe('NovaAnalisePage', () => {
 
     const select = screen.getByLabelText('Modelo') as HTMLSelectElement
     await waitFor(() => {
-      expect(select.value).toBe('yolo-convnext-balanced')
+      expect(select.value).toBe('yolo-g5v2-convnext-mobilevit')
     })
-    expect(select).toHaveTextContent('YOLO + ConvNeXt (equilibrado)')
+    expect(select).toHaveTextContent('YOLO G5 v2 + ConvNeXt/MobileViT')
     expect(
       screen.queryByText('53 de 75 minas localizadas · 11 falsos alarmes'),
     ).not.toBeInTheDocument()
@@ -382,7 +366,7 @@ describe('NovaAnalisePage', () => {
 
     const select = screen.getByLabelText('Modelo')
     await waitFor(() => {
-      expect(select).toHaveValue('yolo-convnext-balanced')
+      expect(select).toHaveValue('yolo-g5v2-convnext-mobilevit')
     })
 
     fireEvent.change(select, { target: { value: 'yolo-fusion-v3' } })
@@ -480,7 +464,7 @@ describe('NovaAnalisePage', () => {
     })
     expect(createAnalysis).not.toHaveBeenCalledWith(file, {
       campaignId: 'camp-1',
-      modelId: 'yolo-convnext-balanced',
+      modelId: 'yolo-g5v2-convnext-mobilevit',
     })
   })
 })

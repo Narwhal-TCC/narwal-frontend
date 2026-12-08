@@ -21,43 +21,13 @@ export interface ModelBenchmark {
 const TOTAL_MINES = 75
 
 export const MODEL_BENCHMARKS: Record<string, ModelBenchmark> = {
-  'yolo-convnext-balanced': {
-    minesFound: 53,
-    falseAlarms: 11,
-    totalMines: TOTAL_MINES,
-    summary: '53 de 75 minas localizadas · 11 falsos alarmes',
-    narrative:
-      'Boa escolha para a rotina. Na avaliação de referência, achou a maior parte das minas com falsos alarmes moderados.',
-    milcoTruth: { predictedMilco: 53, predictedNombo: 2, missed: 20 },
-    nomboTruth: { predictedMilco: 2, predictedNombo: 15, missed: 17 },
-  },
-  'yolo-convnext-recall': {
-    minesFound: 58,
-    falseAlarms: 25,
-    totalMines: TOTAL_MINES,
-    summary: '58 de 75 minas localizadas · 25 falsos alarmes',
-    narrative:
-      'Use quando não perder minas é mais importante que reduzir alarmes. Na referência, achou mais minas que o equilibrado, com mais pontos a revisar.',
-    milcoTruth: { predictedMilco: 58, predictedNombo: 2, missed: 15 },
-    nomboTruth: { predictedMilco: 2, predictedNombo: 21, missed: 11 },
-  },
-  'two-stage-pt': {
-    minesFound: 36,
-    falseAlarms: 7,
-    totalMines: TOTAL_MINES,
-    summary: '36 de 75 minas localizadas · 7 falsos alarmes',
-    narrative:
-      'Gera poucos falsos alarmes na referência, mas deixa passar mais minas. Mantido para comparar com resultados de versões anteriores.',
-    milcoTruth: { predictedMilco: 36, predictedNombo: 5, missed: 34 },
-    nomboTruth: { predictedMilco: 3, predictedNombo: 9, missed: 22 },
-  },
   'yolo-fusion-v3': {
     minesFound: 50,
     falseAlarms: 21,
     totalMines: TOTAL_MINES,
     summary: '50 de 75 minas localizadas · 21 falsos alarmes',
     narrative:
-      'Opção alternativa mais recente: na referência, supera o legado em minas localizadas, com mais falsos alarmes que o equilibrado.',
+      'Detector YOLO A com fusão ConvNeXt/EdgeNeXt. Na avaliação de referência, localizou 50 de 75 minas, com 21 falsos alarmes.',
     milcoTruth: { predictedMilco: 50, predictedNombo: 3, missed: 22 },
     nomboTruth: { predictedMilco: 1, predictedNombo: 21, missed: 12 },
   },

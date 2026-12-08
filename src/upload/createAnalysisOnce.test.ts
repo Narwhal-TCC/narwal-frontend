@@ -32,21 +32,21 @@ describe('createAnalysisOnce', () => {
 
     await createAnalysisOnce(file, create, {
       campaignId: 'camp-1',
-      modelId: 'yolo-convnext-balanced',
+      modelId: 'yolo-g5v2-convnext-mobilevit',
     })
     await createAnalysisOnce(file, create, {
       campaignId: 'camp-1',
-      modelId: 'yolo-convnext-recall',
+      modelId: 'yolo-fusion-mobilevit',
     })
 
     expect(create).toHaveBeenCalledTimes(2)
     expect(create).toHaveBeenNthCalledWith(1, file, {
       campaignId: 'camp-1',
-      modelId: 'yolo-convnext-balanced',
+      modelId: 'yolo-g5v2-convnext-mobilevit',
     })
     expect(create).toHaveBeenNthCalledWith(2, file, {
       campaignId: 'camp-1',
-      modelId: 'yolo-convnext-recall',
+      modelId: 'yolo-fusion-mobilevit',
     })
   })
 

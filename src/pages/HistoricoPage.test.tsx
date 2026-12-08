@@ -16,9 +16,9 @@ import { getAnalysis, listAnalyses } from '../api/analyses'
 import { useModels } from '../models/useModels'
 
 const CATALOG_LABELS: Record<string, string> = {
-  'yolo-convnext-balanced': 'YOLO + ConvNeXt (equilibrado)',
-  'yolo-convnext-recall': 'YOLO + ConvNeXt (recall)',
-  'two-stage-pt': 'RetinaNet + fusão (PyTorch)',
+  'yolo-g5v2-convnext-mobilevit': 'YOLO G5 v2 + ConvNeXt/MobileViT',
+  'yolo-fusion-v3': 'YOLO A + fusão ConvNeXt/EdgeNeXt (v3)',
+  'yolo-fusion-mobilevit': 'YOLO A + fusão ConvNeXt/MobileViTv2',
 }
 
 const summaryA = {
@@ -254,7 +254,7 @@ describe('HistoricoPage', () => {
       org_id: 'org',
       user_id: 'user',
       status: 'succeeded',
-      model_id: 'two-stage-pt',
+      model_id: 'yolo-fusion-v3',
       detections: [],
       image_content_type: 'image/png',
       image_s3_key: 'key',
@@ -266,7 +266,7 @@ describe('HistoricoPage', () => {
     renderHistorico()
 
     expect(await screen.findByTestId(`history-model-${summaryA.id}`)).toHaveTextContent(
-      'RetinaNet + fusão (PyTorch)',
+      'YOLO A + fusão ConvNeXt/EdgeNeXt (v3)',
     )
   })
 
